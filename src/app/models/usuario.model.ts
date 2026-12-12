@@ -15,3 +15,12 @@ export interface TipoUsuarioModel {
     nombre: string;
     activo: number;
 }
+
+export interface UsuarioUpdateRequest {
+    usuario?: string;
+    nombre?: string;
+    correo?: string;
+    password?: string;
+    tipoUsuarioId?: number;
+    activo?: number;
+}

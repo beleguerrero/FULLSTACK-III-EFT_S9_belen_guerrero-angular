@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { UsuarioModel } from '../models/usuario.model';
-import { Observable } from 'rxjs';
+import { UsuarioModel, UsuarioUpdateRequest } from '../models/usuario.model';
+import { catchError, Observable, tap, throwError } from 'rxjs';
 import { RegistroRequest } from '../models/auth.model';
+import { ApiResponse } from '../models/api-response.model';
 
 @Injectable({
   providedIn: 'root',
@@ -26,8 +27,8 @@ export class UsuarioService {
     return this.http.post<UsuarioModel>(this.apiUrl, data);
   }
 
-  setUsuario(id: number, data: Partial<RegistroRequest>): Observable<UsuarioModel> {
-    return this.http.put<UsuarioModel>(`${this.apiUrl}/${id}`, data);
+  setUsuario(id: number, data: UsuarioUpdateRequest): Observable<ApiResponse<UsuarioModel[]>> {
+    return this.http.put<ApiResponse<UsuarioModel[]>>(`${this.apiUrl}/${id}`, data);
   }
 
   deleteUsuario(id: number): Observable<void> {

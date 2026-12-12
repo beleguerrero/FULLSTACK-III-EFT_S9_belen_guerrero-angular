@@ -1,0 +1,81 @@
+
+.cuenta-container {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  min-height: 70vh;
+}
+
+.cuenta-header {
+  margin-bottom: 30px;
+}
+
+.cuenta-header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.cuenta-header p,
+.card-header p {
+  color: #777;
+}
+
+.cuenta-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.card-header {
+  margin-bottom: 24px;
+}
+
+.card-header h2 {
+  font-size: 1.3rem;
+  margin-bottom: 6px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: 600;
+}
+
+.form-group input {
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #555;
+}
+
+.cuenta-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mensaje-exito {
+  color: #16803c;
+  margin-bottom: 16px;
+}
+
+.mensaje-error {
+  color: #d32f2f;
+  margin-bottom: 16px;
+}
+
+.estado {
+  text-align: center;
+  padding: 40px;
+}

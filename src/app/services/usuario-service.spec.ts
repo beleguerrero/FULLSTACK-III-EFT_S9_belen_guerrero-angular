@@ -5,6 +5,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { environment } from '../../environments/environment';
 import { provideHttpClient } from '@angular/common/http';
 import { RegistroRequest } from '../models/auth.model';
+import { UsuarioModel, UsuarioUpdateRequest } from '../models/usuario.model';
+import { ApiResponse } from '../models/api-response.model';
 
 describe('UsuarioService', () => {
   let service: UsuarioService;
@@ -78,18 +80,38 @@ describe('UsuarioService', () => {
   });
 
   it('debería actualizar un usuario', () => {
-    const datos: Partial<RegistroRequest> = {
-      nombre: 'Nombre actualizado',
+    const datos: UsuarioUpdateRequest = {
+      nombre: 'Nombre actualizado'
     };
 
-    const respuesta = { id: 1, ...datos };
+    const usuarioActualizado: UsuarioModel = {
+      id: 1,
+      usuario: 'usuarioPrueba',
+      nombre: 'Nombre actualizado',
+      correo: 'prueba@correo.cl',
+      tipoUsuario: {
+        id: 1,
+        nombre: 'USER',
+        activo: 1
+      },
+      fecha: '2026-12-12',
+      activo: 1
+    };
+
+    const respuesta: ApiResponse<UsuarioModel[]> = {
+      estado: 'OK',
+      respuesta: [usuarioActualizado]
+    };
+
     service.setUsuario(1, datos).subscribe(data => {
       expect(data).toEqual(respuesta);
     });
 
     const req = httpMock.expectOne(`${apiUrl}/1`);
+
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual(datos);
+
     req.flush(respuesta);
   });
 

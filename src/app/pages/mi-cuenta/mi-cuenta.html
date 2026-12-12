@@ -1,0 +1,126 @@
+
+<app-navbar></app-navbar>
+
+<main class="cuenta-container">
+
+  <header class="cuenta-header">
+    <h1>Mi cuenta</h1>
+    <p>Administra tu información personal y la seguridad de tu cuenta.</p>
+  </header>
+
+  @if (cargando()) {
+    <p class="estado">Cargando información de tu cuenta...</p>
+  } @else {
+
+    <!-- FORMULARIO DE DATOS PERSONALES -->
+    <section class="cuenta-card">
+
+      <div class="card-header">
+        <h2>Datos personales</h2>
+        <p>Actualiza la información de tu perfil.</p>
+      </div>
+
+      <form (ngSubmit)="guardarDatos()">
+
+        <div class="form-group">
+          <label for="usuario">Nombre de usuario</label>
+          <input
+            id="usuario"
+            type="text"
+            name="usuario"
+            [(ngModel)]="nombreUsuario"
+            required
+            maxlength="50"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input
+            id="nombre"
+            type="text"
+            name="nombre"
+            [(ngModel)]="nombre"
+            required
+            maxlength="100"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo electrónico</label>
+          <input
+            id="correo"
+            type="email"
+            name="correo"
+            [(ngModel)]="correo"
+            required
+          />
+        </div>
+
+        @if (mensajeDatos) {
+          <p class="mensaje-exito">{{ mensajeDatos }}</p>
+        }
+
+        @if (errorDatos) {
+          <p class="mensaje-error">{{ errorDatos }}</p>
+        }
+
+        <button class="btn btn-primary" type="submit" [disabled]="guardandoDatos()">
+          {{ guardandoDatos() ? 'Guardando...' : 'Guardar cambios' }}
+        </button>
+
+      </form>
+    </section>
+
+    <!-- FORMULARIO DE CONTRASEÑA -->
+    <section class="cuenta-card">
+
+      <div class="card-header">
+        <h2>Cambiar contraseña</h2>
+        <p>Introduce tu nueva contraseña para actualizarla.</p>
+      </div>
+
+      <form (ngSubmit)="cambiarPassword()">
+
+        <div class="form-group">
+          <label for="password">Nueva contraseña</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="confirmarPassword">Confirmar contraseña</label>
+          <input
+            id="confirmarPassword"
+            type="password"
+            name="confirmarPassword"
+            [(ngModel)]="confirmarPassword"
+            required
+          />
+        </div>
+
+        @if (mensajePassword) {
+          <p class="mensaje-exito">{{ mensajePassword }}</p>
+        }
+
+        @if (errorPassword) {
+          <p class="mensaje-error">{{ errorPassword }}</p>
+        }
+
+        <button class="btn btn-primary" type="submit" [disabled]="guardandoPassword()">
+          {{ guardandoPassword() ? 'Actualizando...' : 'Actualizar contraseña' }}
+        </button>
+
+      </form>
+    </section>
+
+  }
+
+</main>
+
+<app-footer></app-footer>
