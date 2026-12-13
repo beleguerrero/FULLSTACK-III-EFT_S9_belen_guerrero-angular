@@ -91,7 +91,7 @@ describe('ForoService', () => {
   });
 
   it('debería eliminar un foro', () => {
-    service.deleterForo(1).subscribe(data => {
+    service.deleteForo(1).subscribe(data => {
       expect(data).toBeNull();
     });
 

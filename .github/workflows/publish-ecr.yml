@@ -24,6 +24,7 @@ jobs:
 
   publish:
     name: Build and publish Angular image
+    needs: sonarqube
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -41,6 +42,14 @@ jobs:
         with:
           node-version: 24
           cache: npm
+
+      - name: Validate ECR repository variable
+        shell: bash
+        run: |
+          if [[ -z "$ECR_REPOSITORY" ]]; then
+            echo "::error::Set the GitHub Actions variable ECR_REPOSITORY."
+            exit 1
+          fi
 
       - name: Validate Angular build
         run: |
@@ -71,3 +80,11 @@ jobs:
         run: |
           echo "Image published successfully:"
           echo "${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${IMAGE_TAG}"
+
+  deploy:
+    name: Deploy Angular image to EC2
+    needs: publish
+    uses: ./.github/workflows/deploy-angular.yml
+    with:
+      image_tag: angular-${{ github.sha }}
+    secrets: inherit

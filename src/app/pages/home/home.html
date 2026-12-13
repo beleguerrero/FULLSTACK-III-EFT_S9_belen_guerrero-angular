@@ -4,8 +4,7 @@
 
   <section class="mb-4">
 
-    <div class="d-flex justify-content-between
-                align-items-end flex-wrap gap-3">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
 
       <div>
         <span class="foro-badge">
@@ -23,54 +22,17 @@
         </p>
       </div>
 
-      <button class="btn btn-primary"
-              data-bs-toggle="modal"
-              data-bs-target="#mdlNuevoForo">
-
-        <i class="bi bi-plus-circle me-1"></i>
-        Publicar Tema
-
-      </button>
-
-    </div>
-
-  </section>
-
-  <!-- Categorías -->
-  <section class="d-flex justify-content-between
-                  align-items-center flex-wrap gap-3 mb-4">
-
-    <!-- <div class="d-flex flex-wrap gap-2">
-
-      <button class="btn btn-sm"
-              [class.btn-primary]="categoriaSeleccionada === null"
-              [class.btn-light]="categoriaSeleccionada !== null"
-              (click)="seleccionarCategoria(null)">
-        General
-      </button>
-
-      @for (categoria of categorias; track categoria.id) {
-
-        <button class="btn btn-sm"
-                [class.btn-primary]="categoriaSeleccionada === categoria.id"
-                [class.btn-light]="categoriaSeleccionada !== categoria.id"
-                (click)="seleccionarCategoria(categoria.id)">
-
-          {{ categoria.nombre }}
-
+      @if (authService.estaAutenticado()) {
+        <button class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#mdlNuevoForo">
+  
+          <i class="bi bi-plus-circle me-1"></i>
+          Publicar Tema
         </button>
-
       }
 
-    </div> -->
-
-    <!-- <select class="form-select form-select-sm orden-select"
-            [(ngModel)]="ordenSeleccionado">
-
-      <option value="recientes">Más recientes</option>
-      <option value="antiguos">Más antiguos</option>
-
-    </select> -->
+    </div>
 
   </section>
 
@@ -78,11 +40,6 @@
 
     <!-- Publicaciones -->
     <div class="col-lg-8">
-
-      
-
-
-
       <ng-container *ngIf="cargando">
         <div class="text-center py-5">
           <div class="spinner-border text-primary" role="status">
@@ -96,8 +53,7 @@
         @for (foro of forosFiltrados; track foro.id) {
           <article class="foro-card topic-card mb-2">
 
-            <div class="d-flex justify-content-between
-                        align-items-center flex-wrap gap-2">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
 
               <div>
                 <span class="foro-badge">
@@ -126,8 +82,7 @@
               {{ foro.contenido }}
             </p>
 
-            <div class="d-flex justify-content-between
-                        align-items-center flex-wrap gap-2">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
 
               <div class="d-flex align-items-center gap-2">
 
@@ -136,10 +91,6 @@
                 </span>
 
                 <span>{{ foro.usuario }}</span>
-
-                <!-- <span class="user-role">
-                  {{ foro.usuario.tipoUsuario.nombre }}
-                </span> -->
 
               </div>
 
@@ -162,14 +113,6 @@
 
 
     </div>
-
-    <!-- Panel lateral -->
-    <aside class="col-lg-4">
-
-      <!-- Aquí mantenemos las tarjetas de normas,
-           materias activas y actividad. -->
-
-    </aside>
 
   </div>
 

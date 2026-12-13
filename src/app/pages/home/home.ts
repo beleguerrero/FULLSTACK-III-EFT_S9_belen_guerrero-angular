@@ -7,6 +7,7 @@ import { ForoModel } from '../../models/foro.model';
 import { CommonModule, DatePipe, isPlatformBrowser } from '@angular/common';
 import { MdlNuevoForo } from '../../components/mdl-nuevo-foro/mdl-nuevo-foro';
 import { ForoService } from '../../services/foro-service';
+import { AuthService } from '../../services/auth-service';
 
 @Component({
   selector: 'app-home',
@@ -37,6 +38,7 @@ export class Home implements OnInit {
 
   constructor(
     private foroService: ForoService,
+    public authService: AuthService,
   ) {}
 
   ngOnInit(): void {

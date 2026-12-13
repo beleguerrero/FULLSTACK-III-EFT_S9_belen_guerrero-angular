@@ -3,6 +3,18 @@ name: Deploy Angular to EC2
 
 on:
   workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Existing Angular image tag in ECR (ej. angular-abc123)
+        required: true
+        type: string
+
+  workflow_call:
+    inputs:
+      image_tag:
+        description: Existing Angular image tag in ECR
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -21,7 +33,7 @@ jobs:
       AWS_ACCOUNT_ID: "133749977543"
       ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
       EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
-      IMAGE_TAG: angular-${{ github.sha }}
+      IMAGE_TAG: ${{ inputs.image_tag }}
 
     steps:
       - name: Checkout repository
@@ -33,27 +45,27 @@ jobs:
           set -Eeuo pipefail
 
           [[ -n "$ECR_REPOSITORY" ]] || {
-            echo "ERROR: ECR_REPOSITORY is missing."
-            exit 1
-          }
-
-          [[ -n "$EC2_INSTANCE_ID" ]] || {
-            echo "ERROR: EC2_INSTANCE_ID is missing."
+            echo "::error::ECR_REPOSITORY is missing."
             exit 1
           }
 
           [[ "$EC2_INSTANCE_ID" =~ ^i-[0-9a-f]{8,17}$ ]] || {
-            echo "ERROR: Invalid EC2_INSTANCE_ID."
+            echo "::error::Invalid EC2_INSTANCE_ID."
+            exit 1
+          }
+
+          [[ "$IMAGE_TAG" =~ ^angular-[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$ ]] || {
+            echo "::error::Invalid Angular image tag."
             exit 1
           }
 
           [[ -f ec2/deploy-to-instance.sh ]] || {
-            echo "ERROR: deploy-to-instance.sh not found."
+            echo "::error::deploy-to-instance.sh not found."
             exit 1
           }
 
           [[ -f ec2/deploy-angular.sh ]] || {
-            echo "ERROR: deploy-angular.sh not found."
+            echo "::error::deploy-angular.sh not found."
             exit 1
           }
 
@@ -72,7 +84,7 @@ jobs:
 
           aws ecr describe-images \
             --repository-name "$ECR_REPOSITORY" \
-            --image-ids imageTag="$IMAGE_TAG" \
+            --image-ids "imageTag=$IMAGE_TAG" \
             --region "$AWS_REGION"
 
           echo "Angular image found in ECR."

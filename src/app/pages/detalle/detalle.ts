@@ -8,7 +8,7 @@ import {
   signal
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -19,6 +19,7 @@ import { ComentarioModel } from '../../models/comentario.model';
 import { ForoService } from '../../services/foro-service';
 import { AuthService } from '../../services/auth-service';
 import { MdlNuevoForo } from '../../components/mdl-nuevo-foro/mdl-nuevo-foro';
+import { MdlEliminarForo } from '../../components/mdl-eliminar-foro/mdl-eliminar-foro';
 
 @Component({
   selector: 'app-detalle',
@@ -29,7 +30,8 @@ import { MdlNuevoForo } from '../../components/mdl-nuevo-foro/mdl-nuevo-foro';
     FormsModule, 
     Navbar, 
     Footer,
-    MdlNuevoForo
+    MdlNuevoForo,
+    MdlEliminarForo,
   ],
   templateUrl: './detalle.html',
   styleUrl: './detalle.css',
@@ -50,15 +52,13 @@ export class Detalle implements OnInit {
   foroParaEditar: ForoModel | null = null;
 
   constructor(
-    public authService: AuthService
+    public authService: AuthService,
+    private router: Router
   ) {}
 
-  // Comentarios raíz con sus respuestas anidadas (derivado de `comentarios`)
   comentariosPrincipales = computed<ComentarioModel[]>(() => {
-    // Copias, para no mutar los objetos originales
     const copias = this.comentarios().map(c => ({ ...c, respuestas: [] as ComentarioModel[] }));
     const mapa = new Map<number, ComentarioModel>(copias.map(c => [c.id, c]));
-
     const principales: ComentarioModel[] = [];
 
     for (const comentario of copias) {
@@ -79,11 +79,8 @@ export class Detalle implements OnInit {
       return;
     }
 
-    this.route.paramMap
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(params => {
+    this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
         const id = Number(params.get('id'));
-
         if (!id || isNaN(id)) {
           this.cargando.set(false);
           return;
@@ -126,7 +123,6 @@ export class Detalle implements OnInit {
   publicarComentario(contenido: string, comentarioPadreId: number | null = null): void {
     const foro = this.foro();
     const texto = contenido.trim();
-
     if (!foro || !texto) {
       return;
     }
@@ -157,9 +153,23 @@ export class Detalle implements OnInit {
     if (!this.authService.estaAutenticado()) {
       return false;
     }
-
     const esAdmin = this.authService.esAdmin();
     const usuarioActual = this.authService.obtenerUsuario();
     return esAdmin || usuarioActual === usuarioCreador;
+  }
+
+  eliminarForo(id: number): void {
+    this.cargando.set(true);
+
+    this.foroService.deleteForo(id).subscribe({
+      next: () => {
+        this.cargando.set(false);
+        this.router.navigate(['/home']);
+      },
+      error: (error) => {
+        console.error('Error al eliminar el foro:', error);
+        this.cargando.set(false);
+      }
+    });
   }
 }

@@ -44,7 +44,7 @@ export class ForoService {
     return this.http.put<ForoModel>(`${this.apiUrl}/foros/${id}`, data);
   }
 
-  deleterForo(id: number): Observable<void> {
+  deleteForo(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/foros/${id}`);
   }
 

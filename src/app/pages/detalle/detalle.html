@@ -228,15 +228,22 @@
 
 
             @if(puedeEditarForo(foroActual.usuario)) {
-              <div class="d-flex justify-content-end mt-3">
+              <div class="d-flex justify-content-end align-items-center gap-2 mt-4">
                 <button
-                  class="btn btn-outline-primary btn-sm"
+                  class="btn btn-outline-primary btn-sm btn-accion"
                   data-bs-toggle="modal"
                   data-bs-target="#mdlNuevoForo"
                   (click)="prepararEdicion(foroActual); mdlForo.prepararEdicion(foroActual)">
-
                   <i class="bi bi-pencil-square me-1"></i>
                   Editar foro
+                </button>
+
+                <button
+                  class="btn btn-outline-danger btn-sm btn-accion"
+                  data-bs-toggle="modal"
+                  data-bs-target="#mdlEliminarForo">
+                  <i class="bi bi-trash3 me-1"></i>
+                  Eliminar foro
                 </button>
               </div>
             }
@@ -244,6 +251,19 @@
           </aside>
 
         </div>
+
+        <!-- modal editar -->
+        <app-mdl-nuevo-foro
+          #mdlForo
+          [foroEditar]="foroParaEditar"
+          (actualizado)="cargarDetalle(foroParaEditar!.id)">
+        </app-mdl-nuevo-foro>
+        
+        <app-mdl-eliminar-foro
+          [foroId]="foroActual?.id ?? null"
+          [tituloForo]="foroActual?.titulo ?? ''"
+          (confirmar)="eliminarForo($event)">
+        </app-mdl-eliminar-foro>
 
       } @else {
         <div class="alert alert-warning">
@@ -254,15 +274,6 @@
     }
 
   </div>
-
-
-  <!-- modal editar -->
-  <app-mdl-nuevo-foro
-    #mdlForo
-    [foroEditar]="foroParaEditar"
-    (actualizado)="cargarDetalle(foroParaEditar!.id)">
-  </app-mdl-nuevo-foro>
-
 
 </main>
 
