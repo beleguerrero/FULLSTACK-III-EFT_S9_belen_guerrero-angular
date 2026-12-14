@@ -164,7 +164,7 @@ export class Detalle implements OnInit {
     this.foroService.deleteForo(id).subscribe({
       next: () => {
         this.cargando.set(false);
-        this.router.navigate(['/home']);
+        void this.router.navigate(['/home']);
       },
       error: (error) => {
         console.error('Error al eliminar el foro:', error);
