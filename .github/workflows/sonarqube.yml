@@ -60,7 +60,7 @@ jobs:
         with:
           args: >
             -Dsonar.organization=beleguerrero
-            -Dsonar.projectKey=beleguerrero_FULLSTACK-IIII-Exp2_S5_belen_guerrero-angular
+            -Dsonar.projectKey=beleguerrero_FULLSTACK-III-EFT_S9_belen_guerrero-angular
             -Dsonar.sources=src
             -Dsonar.tests=src
             -Dsonar.exclusions=**/*.spec.ts
